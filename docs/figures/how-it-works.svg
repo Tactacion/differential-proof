@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Verdict matrix: the check passes only when the proof fails every run on base and passes every run on the PR head (verdict PROVEN), or, for a refactor proof, passes on both (PRESERVED). Every other combination of base and PR head outcomes fails the check.">
+  <title>diffproof verdict matrix: base outcome against PR head outcome</title>
+  <desc>Rows are the outcome of the proof on the base branch, columns its outcome on the PR head. Cells hold the verdict decide() in src/verdict.js returns. Three cells are highlighted because their conclusion is success: PROVEN and PROVEN (weak) for bugfix and feature proofs, PRESERVED for refactor proofs.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="399" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- table body, then the header bands on top of it -->
+  <rect x="20" y="36" width="880" height="312" fill="#ffffff" stroke="#c3c2b7" stroke-width="1"/>
+  <rect x="20" y="36" width="880" height="72" fill="#f9f9f7" stroke="#c3c2b7" stroke-width="1"/>
+  <rect x="20" y="108" width="180" height="240" fill="#f9f9f7" stroke="#c3c2b7" stroke-width="1"/>
+
+  <!-- cell lines -->
+  <line x1="200" y1="36" x2="200" y2="348" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="370" y1="72" x2="370" y2="348" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="540" y1="36" x2="540" y2="348" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="660" y1="36" x2="660" y2="348" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="780" y1="36" x2="780" y2="348" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="200" y1="72" x2="540" y2="72" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="20" y1="156" x2="900" y2="156" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="20" y1="204" x2="900" y2="204" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="20" y1="252" x2="900" y2="252" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="20" y1="300" x2="900" y2="300" stroke="#c3c2b7" stroke-width="1"/>
+
+  <!-- the three cells whose conclusion is success -->
+  <rect x="370" y="108" width="170" height="48" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <rect x="200" y="204" width="170" height="48" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <rect x="200" y="252" width="170" height="48" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+
+  <!-- corner -->
+  <text x="34" y="68" font-size="12" fill="#52514e">rows: base branch</text>
+  <text x="34" y="85" font-size="12" fill="#52514e">columns: PR head</text>
+
+  <!-- column headers -->
+  <text x="370" y="59" text-anchor="middle" font-size="12" fill="#52514e"><tspan font-weight="600" fill="#0b0b0b">PR head: pass</tspan> - every run passes</text>
+  <text x="285" y="95" text-anchor="middle" font-size="12" fill="#52514e">kind: bugfix, feature</text>
+  <text x="455" y="95" text-anchor="middle" font-size="12" fill="#52514e">kind: refactor</text>
+
+  <text x="600" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#0b0b0b">PR head: flaky</text>
+  <text x="600" y="85" text-anchor="middle" font-size="12" fill="#52514e">some runs pass</text>
+
+  <text x="720" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#0b0b0b">PR head: fail</text>
+  <text x="720" y="85" text-anchor="middle" font-size="12" fill="#52514e">no run passes</text>
+
+  <text x="840" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#0b0b0b">PR head: error</text>
+  <text x="840" y="85" text-anchor="middle" font-size="12" fill="#52514e">an infra error</text>
+
+  <!-- row headers -->
+  <text x="34" y="128" font-size="12" font-weight="600" fill="#0b0b0b">base: pass</text>
+  <text x="34" y="145" font-size="12" fill="#52514e">every run passes</text>
+
+  <text x="34" y="176" font-size="12" font-weight="600" fill="#0b0b0b">base: flaky</text>
+  <text x="34" y="193" font-size="12" fill="#52514e">some runs pass</text>
+
+  <text x="34" y="224" font-size="12" font-weight="600" fill="#0b0b0b">base: fail</text>
+  <text x="34" y="241" font-size="12" fill="#52514e">assertion failures only</text>
+
+  <text x="34" y="272" font-size="12" font-weight="600" fill="#0b0b0b">base: fail</text>
+  <text x="34" y="289" font-size="12" fill="#52514e">a step could not run</text>
+
+  <text x="34" y="320" font-size="12" font-weight="600" fill="#0b0b0b">base: error</text>
+  <text x="34" y="337" font-size="12" fill="#52514e">an infra error</text>
+
+  <!-- row 1: base passes every run -->
+  <text x="285" y="136" text-anchor="middle" font-size="12" font-weight="600" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">VACUOUS</text>
+  <text x="455" y="136" text-anchor="middle" font-size="12" font-weight="600" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">PRESERVED</text>
+  <text x="600" y="136" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+  <text x="720" y="136" text-anchor="middle" font-size="12" font-weight="600" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">HEAD_FAILS</text>
+  <text x="840" y="136" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+
+  <!-- row 2: base is flaky -->
+  <text x="285" y="184" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+  <text x="455" y="184" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+  <text x="600" y="184" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+  <text x="720" y="184" text-anchor="middle" font-size="12" font-weight="600" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">HEAD_FAILS</text>
+  <text x="840" y="184" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+
+  <!-- row 3: base fails every run, on assertions only -->
+  <text x="285" y="232" text-anchor="middle" font-size="12" font-weight="600" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">PROVEN</text>
+  <text x="455" y="232" text-anchor="middle" font-size="12" font-weight="600" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">BEHAVIOR_CHANGED</text>
+  <text x="600" y="232" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+  <text x="720" y="232" text-anchor="middle" font-size="12" font-weight="600" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">HEAD_FAILS</text>
+  <text x="840" y="232" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+
+  <!-- row 4: base fails every run, at least once on a step that could not run -->
+  <text x="285" y="280" text-anchor="middle" font-size="12" font-weight="600" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">PROVEN (weak)</text>
+  <text x="455" y="280" text-anchor="middle" font-size="12" font-weight="600" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">BEHAVIOR_CHANGED</text>
+  <text x="600" y="280" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+  <text x="720" y="280" text-anchor="middle" font-size="12" font-weight="600" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">HEAD_FAILS</text>
+  <text x="840" y="280" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+
+  <!-- row 5: base has an infra error -->
+  <text x="285" y="328" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+  <text x="455" y="328" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+  <text x="600" y="328" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+  <text x="720" y="328" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+  <text x="840" y="328" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">INCONCLUSIVE</text>
+
+  <!-- legend: the cell fill is the check conclusion -->
+  <rect x="20" y="366" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="42" y="378" font-size="12" fill="#52514e">check passes (conclusion: success)</text>
+  <rect x="270" y="366" width="14" height="14" rx="3" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="292" y="378" font-size="12" fill="#52514e">check fails (conclusion: failure)</text>
+</svg>

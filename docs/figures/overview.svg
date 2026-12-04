@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 472" width="920" height="472" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: one proof script is validated, then replayed in Chromium against the app started from the base worktree and again from the PR head worktree. The verdict compares the two sets of runs and is written to the results folder, and optionally reported as a GitHub check.">
+  <title>diffproof overview: one proof, two checkouts, one verdict</title>
+  <desc>Inputs are a proof script and a git repository with a base and a head ref. src/proc.js creates two worktrees and starts the app from each one in turn. src/runner.js replays the validated steps in Chromium against the running app. src/verdict.js compares the base runs with the PR runs and the result is written to .diffproof, and optionally reported through the replicas CLI.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="471" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the part that runs once for base and once for the PR head -->
+  <rect x="256" y="144" width="628" height="132" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="272" y="166" font-size="12" fill="#898781">once per side: base first, then the PR head (same port, 3 runs by default)</text>
+
+  <!-- row 1: inputs, checkout -->
+  <rect x="50" y="40" width="160" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="130" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Proof script</text>
+  <text x="130" y="87" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">--proof file.json</text>
+
+  <rect x="270" y="40" width="160" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="350" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Git repository</text>
+  <text x="350" y="87" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">--base, --head</text>
+
+  <rect x="490" y="40" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="570" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Checkout + start</text>
+  <text x="570" y="87" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">src/proc.js</text>
+
+  <rect x="710" y="40" width="160" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="790" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Two worktrees</text>
+  <text x="790" y="87" text-anchor="middle" font-size="12" fill="#52514e">base and PR head</text>
+
+  <!-- row 2: validate, replay, browser, app -->
+  <rect x="50" y="184" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="130" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Validator</text>
+  <text x="130" y="231" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">src/proof.js</text>
+
+  <rect x="270" y="184" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="350" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Replay</text>
+  <text x="350" y="231" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">src/runner.js</text>
+
+  <rect x="490" y="184" width="160" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="570" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Chromium</text>
+  <text x="570" y="231" text-anchor="middle" font-size="12" fill="#52514e">via Playwright</text>
+
+  <rect x="710" y="184" width="160" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="790" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">App under test</text>
+  <text x="790" y="231" text-anchor="middle" font-size="12" fill="#52514e">listens on $PORT</text>
+
+  <!-- row 3: verdict, outputs -->
+  <rect x="270" y="332" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="350" y="360" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Verdict</text>
+  <text x="350" y="379" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">src/verdict.js</text>
+
+  <rect x="490" y="332" width="160" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="570" y="360" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Results</text>
+  <text x="570" y="379" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">.diffproof/&lt;time&gt;/</text>
+
+  <rect x="710" y="332" width="160" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="790" y="360" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">GitHub check</text>
+  <text x="790" y="379" text-anchor="middle" font-size="12" fill="#52514e">via the replicas CLI</text>
+
+  <!-- arrows: every one carries a verb or the thing that moves -->
+  <line x1="130" y1="104" x2="130" y2="184" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="140" y="148" font-size="12" fill="#52514e">JSON</text>
+
+  <line x1="430" y1="72" x2="490" y2="72" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="62" text-anchor="middle" font-size="12" fill="#52514e">refs</text>
+
+  <line x1="650" y1="72" x2="710" y2="72" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="680" y="62" text-anchor="middle" font-size="12" fill="#52514e">creates</text>
+
+  <line x1="790" y1="104" x2="790" y2="184" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="780" y="130" text-anchor="end" font-size="12" fill="#52514e">runs --start</text>
+
+  <line x1="210" y1="216" x2="270" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="233" y="206" text-anchor="middle" font-size="12" fill="#52514e">steps</text>
+
+  <line x1="430" y1="216" x2="490" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="206" text-anchor="middle" font-size="12" fill="#52514e">drives</text>
+
+  <line x1="650" y1="216" x2="710" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="680" y="206" text-anchor="middle" font-size="12" fill="#52514e">HTTP</text>
+
+  <line x1="350" y1="248" x2="350" y2="332" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="360" y="310" font-size="12" fill="#52514e">base runs, PR runs</text>
+
+  <line x1="430" y1="364" x2="490" y2="364" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="354" text-anchor="middle" font-size="12" fill="#52514e">writes</text>
+
+  <line x1="650" y1="364" x2="710" y2="364" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="680" y="354" text-anchor="middle" font-size="12" fill="#52514e">summary</text>
+
+  <!-- legend: the three box kinds repeat, and one arrow is dashed -->
+  <rect x="50" y="428" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="72" y="440" font-size="12" fill="#52514e">core logic</text>
+  <rect x="156" y="428" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="178" y="440" font-size="12" fill="#52514e">state</text>
+  <rect x="234" y="428" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="256" y="440" font-size="12" fill="#52514e">external (not in this repo)</text>
+  <line x1="446" y1="435" x2="486" y2="435" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="496" y="440" font-size="12" fill="#52514e">optional: only with --report-check</text>
+</svg>
