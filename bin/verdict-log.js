@@ -34,6 +34,8 @@ function main() {
     defaultBranchLog = execFileSync('gh', ['api', `repos/${repo}/commits?per_page=100`, '--jq',
       '[.[].commit.message] | join("\\n---\\n")'], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
   } catch {}
+  // opt: test the log for "revert" once - it is the same for every PR (was one full scan of the log per merged PR)
+  const anyRevert = /revert/i.test(defaultBranchLog);
 
   const rows = [];
   for (const pr of prs) {
@@ -43,7 +45,7 @@ function main() {
         .filter((r) => CHECKS.includes(r.name));
     } catch {}
     const reverted = pr.mergedAt
-      ? /revert/i.test(defaultBranchLog) && new RegExp(`#${pr.number}\\b`).test(defaultBranchLog)
+      ? anyRevert && new RegExp(`#${pr.number}\\b`).test(defaultBranchLog)
       : false;
     for (const r of runs) {
       rows.push({
