@@ -64,3 +64,17 @@ Open this folder in a terminal and run `claude`. It reads `CLAUDE.md` automatica
 - `docs/REPLICAS.md`: what's confirmed about Replicas, with sources and open questions
 - `docs/automation-prompt.md`: prompt for the Replicas automation
 - `docs/RESEARCH.md`: related methods from papers and other tools
+
+## Running the tests
+
+```bash
+npm test          # node --test test/*.test.js — no browser and no npm install needed
+```
+
+**Covered:** proof validation (`proof.test.js`), verdict logic (`verdict.test.js`), diff-coverage signal (`coverage.test.js`),
+and the replay runner (`runner.test.js`): seeded `Math.random`, semantic target resolution, every step action, `expect_*`
+polling and failure messages, error classification (assertion / unreplayable / infra), determinism settings and
+the external-request block. The runner tests use stub page/browser objects, not Playwright.
+
+**Not covered:** `src/proc.js` (git worktrees, app start/stop) and the CLI in `bin/`, which need real processes. Real-browser
+behaviour is exercised by `npm run demo`, not by unit tests.
