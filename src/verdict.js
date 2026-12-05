@@ -102,7 +102,7 @@ export function decide({ base, head, kind = 'bugfix' }) {
   const onlyAssertion = b.failKinds.every((k) => k === 'assertion');
   if (onlyAssertion) {
     return result(VERDICTS.PROVEN, 'Proven: fails on base, passes on PR', [
-      'Every step ran on both sides; the final check only holds after the change.',
+      'The proof failed at an assertion on base and passed all steps on the PR.',
     ], { sides, strength: 'behavior' });
   }
   const reasons = [
@@ -110,7 +110,11 @@ export function decide({ base, head, kind = 'bugfix' }) {
     'That shows the new UI exists, not that it behaves correctly. Make sure the last assertion checks the claimed behavior.',
   ];
   if (kind === 'bugfix') {
-    reasons.push('This is labeled a bug fix, yet the proof needs UI that is new in the PR. Check it reproduces the reported bug.');
+    return result(VERDICTS.INCONCLUSIVE, 'Inconclusive: bug-fix proof cannot run on base', [
+      ...reasons,
+      'A bug fix needs a reproducible failing assertion on base, not just new UI or an action that cannot run.',
+      'Rewrite the proof to reproduce the reported bug, or request human review if the old behavior cannot be exercised.',
+    ], { sides, strength: 'presence' });
   }
   return result(VERDICTS.PROVEN, 'Proven (weak): base cannot run the proof, PR passes', reasons, {
     sides,

@@ -30,10 +30,24 @@ test('base cannot even run the proof, PR passes -> PROVEN (presence, weak)', () 
   assert.equal(d.conclusion, 'success');
 });
 
-test('bug fix that only passes because of new UI gets an extra warning', () => {
+test('bug fix that cannot execute on base is inconclusive and blocks', () => {
   const d = decide({ base: x3(unreplayable), head: x3(pass), kind: 'bugfix' });
+  assert.equal(d.verdict, VERDICTS.INCONCLUSIVE);
+  assert.equal(d.conclusion, 'failure');
   assert.equal(d.strength, 'presence');
   assert.ok(d.reasons.some((r) => r.includes('bug fix')));
+  assert.match(formatSummary(d), /INCONCLUSIVE/);
+});
+
+test('mixed assertion and action failures on base cannot approve a bug fix', () => {
+  const d = decide({ base: [assertFail, unreplayable, assertFail], head: x3(pass) });
+  assert.equal(d.verdict, VERDICTS.INCONCLUSIVE);
+  assert.equal(d.conclusion, 'failure');
+});
+
+test('an omitted kind defaults to strict bug-fix verification', () => {
+  const d = decide({ base: x3(unreplayable), head: x3(pass) });
+  assert.equal(d.conclusion, 'failure');
 });
 
 test('passes on both -> VACUOUS, which fails the check', () => {

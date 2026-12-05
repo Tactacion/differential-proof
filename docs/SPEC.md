@@ -51,13 +51,14 @@ Each side runs `--runs` times (default 3). A run either passes, fails on an asse
 | passes | passes | bugfix / feature | VACUOUS | failure |
 | flaky | passes | any | INCONCLUSIVE | failure |
 | fails on an assertion | passes | bugfix / feature | PROVEN (behavior) | success |
-| fails because a step can't run | passes | bugfix / feature | PROVEN (presence, weak) | success, with a warning |
+| fails because a step can't run (including mixed assertion/action failures) | passes | bugfix | INCONCLUSIVE (presence) | failure |
+| fails because a step can't run | passes | feature | PROVEN (presence, weak) | success, with a warning |
 | passes | passes | refactor | PRESERVED | success |
 | fails | passes | refactor | BEHAVIOR_CHANGED | failure |
 
 Why INCONCLUSIVE fails the check: as a required GitHub check, a pass means "safe to merge". If we don't know, a human should look.
 
-Why "presence" is weak: if base can't even click the button, the proof shows the new UI exists, not that it does the right thing. For a bug fix this is suspicious, since fixing a bug usually shouldn't need new UI.
+Why "presence" is weak: if base can't even click the button, the proof shows the new UI exists, not that it does the right thing. For a bug fix this is insufficient: the check blocks and requires a reproducible failing assertion on base or human review. New features can still produce a weak presence proof; this is not evidence of full behavioral correctness.
 
 ## Same starting state
 
